@@ -1,0 +1,13 @@
+/**
+ * MAIN STYLESHEET
+ * Project 3: Comic-Con Session Builder
+ * Modular CSS Architecture
+ * @format
+ */
+
+/* Import all CSS modules */
+@import url("modules/base.css");
+@import url("modules/layout.css");
+@import url("modules/forms.css");
+@import url("modules/tables.css");
+@import url("modules/responsive.css");

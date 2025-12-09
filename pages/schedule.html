@@ -1,0 +1,55 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>MavScript Con: My Schedule</title>
+		<link rel="stylesheet" href="../css/styles.css" />
+	</head>
+	<body>
+		<header role="banner">
+			<h1>My Con Schedule</h1>
+			<p>Your personalized event itinerary.</p>
+		</header>
+
+		<main role="main">
+			<div class="controls-container" role="toolbar" aria-label="Schedule controls">
+				<button id="clearBtn" class="danger-btn" aria-label="Clear entire schedule">Clear Entire Schedule</button>
+				<button id="printBtn" class="action-btn" aria-label="Print schedule">Print Schedule</button>
+			</div>
+
+			<div class="table-wrapper">
+				<table id="scheduleTable" aria-label="Your selected convention sessions">
+					<caption>
+						Your Selected Sessions
+					</caption>
+					<thead>
+						<tr>
+							<th scope="col">Time</th>
+							<th scope="col">Session Title</th>
+							<th scope="col">Fandom</th>
+							<th scope="col">Notes</th>
+							<th scope="col">Delete</th>
+						</tr>
+					</thead>
+					<tbody id="scheduleTableBody"></tbody>
+					<tfoot>
+						<tr>
+							<td colspan="5" id="totalSessions" aria-live="polite">Total Sessions: 0</td>
+						</tr>
+					</tfoot>
+				</table>
+			</div>
+
+			<nav class="nav-links" aria-label="Navigation">
+				<p>
+					Want to add more? <a href="../index.html" aria-label="Navigate back to session registration">Back to Registration</a>
+				</p>
+			</nav>
+		</main>
+
+		<script type="module" src="../js/app.js"></script>
+	</body>
+</html>

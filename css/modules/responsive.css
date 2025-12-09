@@ -1,0 +1,170 @@
+/**
+ * Responsive styles - mobile, print, conflict detection
+ * @format
+ */
+
+/* Pulsing red row to show scheduling conflicts */
+.conflict-row {
+	background-color: #ffe6e6 !important;
+	animation: pulse-conflict 1.5s ease-in-out infinite;
+	border-left: 4px solid #ff0055 !important;
+}
+
+@keyframes pulse-conflict {
+	0%,
+	100% {
+		background-color: #ffe6e6;
+	}
+	50% {
+		background-color: #ffcccc;
+	}
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+	header h1 {
+		font-size: 2.5rem;
+	}
+
+	header {
+		margin-top: -30px;
+	}
+	.controls-container {
+		flex-direction: column;
+	}
+
+	.controls-container button {
+		width: 100%;
+		min-width: auto;
+	}
+
+	/* Transform table into card layout */
+	table,
+	thead,
+	tbody,
+	th,
+	td,
+	tr {
+		display: block;
+	}
+
+	/* Hide the table header */
+	thead tr {
+		position: absolute;
+		top: -9999px;
+		left: -9999px;
+	}
+
+	/* Each row becomes a card */
+	tbody tr {
+		margin-bottom: 15px;
+		border: 3px solid black;
+		box-shadow: 4px 4px 0 black;
+		background: white;
+		padding: 10px;
+	}
+
+	/* Add labels before each cell using data attributes or pseudo-elements */
+	td {
+		border: none;
+		position: relative;
+		padding-left: 50%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+	}
+
+	td:last-child {
+		border-bottom: none;
+	}
+
+	/* Create labels for each field */
+	td::before {
+		content: attr(data-label);
+		position: absolute;
+		left: 10px;
+		width: 45%;
+		font-weight: bold;
+		text-transform: uppercase;
+		color: var(--primary-color);
+	}
+
+	/* For tables without data-label attributes, use nth-child */
+	tbody tr td:nth-child(1)::before {
+		content: "Time:";
+	}
+	tbody tr td:nth-child(2)::before {
+		content: "Session:";
+	}
+	tbody tr td:nth-child(3)::before {
+		content: "Fandom:";
+	}
+	tbody tr td:nth-child(4)::before {
+		content: "Notes:";
+	}
+	tbody tr td:nth-child(5)::before {
+		content: "Delete:";
+	}
+
+	/* Adjust delete button for mobile */
+	.delete-btn {
+		width: 100%;
+		justify-content: center;
+	}
+}
+
+/* Print styles */
+@media print {
+	/* Hide interactive elements when printing */
+	.controls-container,
+	.nav-links,
+	.delete-btn {
+		display: none !important;
+	}
+
+	/* Remove background and shadows for cleaner print */
+	body {
+		background: white;
+	}
+
+	header,
+	.form-container,
+	.table-wrapper {
+		box-shadow: none;
+		border: 2px solid black;
+		page-break-inside: avoid;
+	}
+
+	/* Simplify header for print */
+	header {
+		transform: none;
+		margin-top: 0;
+		background: #00d4ff;
+		text-align: center;
+	}
+
+	/* Ensure table fits on page */
+	table {
+		font-size: 0.9rem;
+		page-break-inside: auto;
+	}
+
+	tr {
+		page-break-inside: avoid;
+		page-break-after: auto;
+	}
+
+	thead {
+		display: table-header-group; /* Repeat header on each page */
+	}
+
+	/* Remove animations and effects */
+	.conflict-row {
+		animation: none;
+		background-color: #ffe6e6 !important;
+	}
+
+	.badge {
+		box-shadow: none;
+		border: 1px solid black;
+	}
+}

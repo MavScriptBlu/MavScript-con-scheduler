@@ -1,0 +1,113 @@
+<!-- @format -->
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>MavScript Con: Session Builder</title>
+		<link rel="stylesheet" href="css/styles.css" />
+	</head>
+	<body>
+		<header role="banner">
+			<h1>MavScript Con 2025</h1>
+			<p>Build your ultimate fandom schedule.</p>
+		</header>
+
+		<main role="main">
+			<div class="form-container">
+				<h2>Session Registration</h2>
+
+				<form id="registrationForm" novalidate aria-label="Session registration form">
+					<div class="input-group">
+						<label for="attendeeName">Attendee Name:</label>
+						<input
+							type="text"
+							id="attendeeName"
+							name="attendeeName"
+							placeholder="e.g. Tony Stark"
+							aria-required="true"
+							required />
+					</div>
+
+					<div class="input-group">
+						<label for="email">Email Address:</label>
+						<input
+							type="email"
+							id="email"
+							name="email"
+							placeholder="mav@example.com"
+							aria-required="true"
+							required />
+					</div>
+
+					<div class="input-group">
+						<label for="fandom">Choose Your Fandom:</label>
+						<select id="fandom" name="fandom" aria-required="true" required>
+							<option value="">-- Select Category --</option>
+							<option value="Sci-Fi">Sci-Fi</option>
+							<option value="Anime">Anime</option>
+							<option value="Gaming">Gaming</option>
+							<option value="Superheroes">Superheroes</option>
+							<option value="Fantasy">Fantasy</option>
+						</select>
+					</div>
+
+					<div class="input-group">
+						<label for="sessionTitle">Session Title:</label>
+						<select id="sessionTitle" name="sessionTitle" aria-required="true" required>
+							<option value="">-- Select Fandom first --</option>
+							<option value="Intro to Multiverse Storytelling">
+								Intro to Multiverse Storytelling
+							</option>
+							<option value="Anime Opening Themes Live">
+								Anime Opening Themes Live
+							</option>
+							<option value="Building Your First Indie Game">
+								Building Your First Indie Game
+							</option>
+							<option value="Heroes Under the Mask">
+								Heroes Under the Mask
+							</option>
+							<option value="Worldbuilding for Epic Fantasy">
+								Worldbuilding for Epic Fantasy
+							</option>
+						</select>
+					</div>
+
+					<div class="input-group">
+						<label for="timeSlot">Time Slot:</label>
+						<select id="timeSlot" name="timeSlot" aria-required="true" required>
+							<option value="">-- Select Time --</option>
+							<option value="9 AM">9:00 AM</option>
+							<option value="11 AM">11:00 AM</option>
+							<option value="1 PM">1:00 PM</option>
+							<option value="3 PM">3:00 PM</option>
+							<option value="5 PM">5:00 PM</option>
+						</select>
+					</div>
+
+					<div class="input-group">
+						<label for="cosplayNotes">Cosplay/Notes (Optional):</label>
+						<textarea
+							id="cosplayNotes"
+							name="cosplayNotes"
+							rows="3"
+							aria-label="Cosplay notes optional field"
+							placeholder="In character as Iron Man - will need space to park the suit..."></textarea>
+					</div>
+
+					<button type="submit" id="saveBtn" aria-label="Add session to schedule">Add to Schedule</button>
+				</form>
+			</div>
+
+			<nav class="nav-links" aria-label="Navigation">
+				<p>
+					Already registered? <a href="pages/schedule.html" aria-label="Navigate to view my schedule">View My Schedule</a>
+				</p>
+			</nav>
+		</main>
+
+		<script type="module" src="js/app.js"></script>
+	</body>
+</html>

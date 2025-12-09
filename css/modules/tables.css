@@ -1,0 +1,108 @@
+/**
+ * Table styles - schedule table, badges, controls
+ * @format
+ */
+.table-wrapper {
+	overflow-x: auto;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-family: var(--font-main);
+	background: white;
+}
+
+caption {
+	font-weight: bold;
+	font-size: 1.3rem;
+	text-transform: uppercase;
+	color: var(--text-dark);
+	margin-bottom: 10px;
+	text-align: left;
+}
+
+thead {
+	background: #1e90ff;
+	color: white;
+	text-transform: uppercase;
+	font-weight: bold;
+}
+
+th,
+td {
+	padding: 12px;
+	text-align: left;
+	border: 2px solid #000;
+}
+
+th {
+	font-size: 1.1rem;
+	text-shadow: 1px 1px 0 black;
+}
+
+tbody tr:nth-child(even) {
+	background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+	background-color: #fffae6;
+}
+
+tfoot {
+	background: #ffde00;
+	font-weight: bold;
+	text-transform: uppercase;
+}
+
+tfoot td {
+	text-align: center;
+	padding: 15px;
+	font-size: 1.1rem;
+}
+
+/* Fandom badges */
+.badge {
+	display: inline-block;
+	padding: 4px 12px;
+	border-radius: 20px;
+	font-weight: bold;
+	font-size: 0.9rem;
+	text-transform: uppercase;
+	color: white;
+	border: 2px solid black;
+	box-shadow: 2px 2px 0 black;
+}
+
+.badge-sci-fi {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.badge-anime {
+	background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.badge-gaming {
+	background: linear-gradient(135deg, #01090f 0%, #10c246 100%);
+}
+
+.badge-superheroes {
+	background: linear-gradient(135deg, #0947f0 0%, #eb1912 100%);
+}
+
+.badge-fantasy {
+	background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+}
+
+/* Controls */
+.controls-container {
+	display: flex;
+	gap: 15px;
+	justify-content: center;
+	flex-wrap: wrap;
+}
+
+.controls-container button {
+	flex: 1;
+	min-width: 200px;
+}
