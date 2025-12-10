@@ -20,15 +20,67 @@
 	}
 }
 
-/* Mobile responsiveness */
-@media screen and (max-width: 768px) {
+/* ============================================
+   BREAKPOINT 1: Tablet (768px - 1023px) - FLUX
+   ============================================ */
+@media screen and (min-width: 768px) and (max-width: 1023px) {
+	/* Slightly reduce header size for tablet */
 	header h1 {
-		font-size: 2.5rem;
+		font-size: 3.5rem;
+	}
+
+	header {
+		margin-top: -40px;
+	}
+
+	/* Form container adjustments */
+	.form-container {
+		max-width: 700px;
+		padding: 25px;
+	}
+
+	/* Table stays in table format but with adjusted sizing */
+	table {
+		font-size: 0.95rem;
+	}
+
+	th,
+	td {
+		padding: 10px;
+	}
+
+	/* Controls stay horizontal but with smaller buttons */
+	.controls-container button {
+		min-width: 180px;
+		font-size: 1.8rem;
+	}
+
+	/* Badge sizing */
+	.badge {
+		font-size: 0.85rem;
+		padding: 3px 10px;
+	}
+}
+
+/* ============================================
+   BREAKPOINT 2: Mobile (480px - 767px) - STACK
+   ============================================ */
+@media screen and (min-width: 480px) and (max-width: 767px) {
+	header h1 {
+		font-size: 2.8rem;
 	}
 
 	header {
 		margin-top: -30px;
 	}
+
+	/* Form container adjustments */
+	.form-container {
+		padding: 20px;
+		margin: 10px;
+	}
+
+	/* Stack controls vertically */
 	.controls-container {
 		flex-direction: column;
 	}
@@ -64,7 +116,7 @@
 		padding: 10px;
 	}
 
-	/* Add labels before each cell using data attributes or pseudo-elements */
+	/* Add labels before each cell */
 	td {
 		border: none;
 		position: relative;
@@ -109,6 +161,151 @@
 	.delete-btn {
 		width: 100%;
 		justify-content: center;
+	}
+}
+
+/* ============================================
+   BREAKPOINT 3: Small Mobile (< 480px) - COMPACT STACK
+   ============================================ */
+@media screen and (max-width: 479px) {
+	/* Compact header for very small screens */
+	header h1 {
+		font-size: 2rem;
+	}
+
+	header {
+		margin-top: -20px;
+		padding: 15px;
+	}
+
+	header p {
+		font-size: 0.9rem;
+	}
+
+	/* Compact form container */
+	.form-container {
+		padding: 15px;
+		margin: 5px;
+	}
+
+	/* Smaller labels */
+	label {
+		font-size: 0.95rem;
+		padding: 2px 8px;
+	}
+
+	/* Smaller inputs */
+	input,
+	select,
+	textarea {
+		font-size: 1rem;
+		padding: 10px;
+	}
+
+	/* Smaller buttons */
+	button,
+	input[type="submit"] {
+		font-size: 1.5rem;
+		padding: 8px;
+	}
+
+	/* Stack controls vertically */
+	.controls-container {
+		flex-direction: column;
+	}
+
+	.controls-container button {
+		width: 100%;
+		min-width: auto;
+		font-size: 1.5rem;
+	}
+
+	/* Transform table into compact card layout */
+	table,
+	thead,
+	tbody,
+	th,
+	td,
+	tr {
+		display: block;
+	}
+
+	/* Hide the table header */
+	thead tr {
+		position: absolute;
+		top: -9999px;
+		left: -9999px;
+	}
+
+	/* Each row becomes a compact card */
+	tbody tr {
+		margin-bottom: 12px;
+		border: 2px solid black;
+		box-shadow: 3px 3px 0 black;
+		background: white;
+		padding: 8px;
+	}
+
+	/* Compact labels */
+	td {
+		border: none;
+		position: relative;
+		padding-left: 50%;
+		text-align: left;
+		border-bottom: 1px solid #ddd;
+		font-size: 0.9rem;
+	}
+
+	td:last-child {
+		border-bottom: none;
+	}
+
+	/* Create compact labels */
+	td::before {
+		content: attr(data-label);
+		position: absolute;
+		left: 8px;
+		width: 45%;
+		font-weight: bold;
+		text-transform: uppercase;
+		color: var(--primary-color);
+		font-size: 0.85rem;
+	}
+
+	/* For tables without data-label attributes, use nth-child */
+	tbody tr td:nth-child(1)::before {
+		content: "Time:";
+	}
+	tbody tr td:nth-child(2)::before {
+		content: "Session:";
+	}
+	tbody tr td:nth-child(3)::before {
+		content: "Fandom:";
+	}
+	tbody tr td:nth-child(4)::before {
+		content: "Notes:";
+	}
+	tbody tr td:nth-child(5)::before {
+		content: "Delete:";
+	}
+
+	/* Compact delete button */
+	.delete-btn {
+		width: 100%;
+		justify-content: center;
+		font-size: 12px;
+		padding: 5px 10px;
+	}
+
+	/* Smaller badges */
+	.badge {
+		font-size: 0.75rem;
+		padding: 2px 8px;
+	}
+
+	/* Navigation links */
+	.nav-links {
+		font-size: 0.9rem;
 	}
 }
 

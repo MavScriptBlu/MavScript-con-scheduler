@@ -14,7 +14,7 @@ Built with vanilla JavaScript, modular CSS, and localStorage persistence.
 - **Persistent data storage** across page navigation
 - **Interactive schedule management** (add, delete, clear)
 - **Conflict detection** with visual warnings for overlapping sessions
-- **Fully responsive design** (mobile, tablet, desktop)
+- **Fully responsive design** - Three breakpoints (desktop, tablet, mobile)
 - **Random placeholder system** for enhanced UX
 - **Full accessibility support** - ARIA labels, keyboard navigation, screen reader optimized
 
@@ -116,15 +116,21 @@ Each session is offered at multiple time slots (9 AM, 11 AM, 1 PM, 3 PM, 5 PM).
 ## Key Features
 
 ### Save & Stay Workflow
+
 Continuous flow for adding multiple sessions:
+
 - No page reload after submission
-- Form clears but keeps name/email filled
+- Form clears but keeps name/email filled **during the current session**
 - Green "✅ Saved!" confirmation feedback
 - Add 5+ sessions in under a minute
+- **Form fully resets** when navigating away or refreshing the page
 
 ### Visual Validation System
+
 No annoying popup alerts - uses **visual feedback**:
+
 - Invalid fields turn red with pink glow
+- Friendly error messages explain what's needed
 - Shake animation draws attention
 - Real-time clearing as user fixes errors
 - Event-driven animation cleanup (no brittle setTimeout)
@@ -159,6 +165,33 @@ Fully accessible to screen readers and keyboard users:
 - Full keyboard navigation support (Tab, Enter, Space)
 - `scope` attributes on table headers for screen readers
 
+### Responsive Breakpoints
+
+Three breakpoints following Grid → Flux → Stack pattern:
+
+**Breakpoint 1: Desktop (1024px+)** - Grid Layout
+- Full table format with all columns visible
+- Horizontal button controls
+- Optimized for large screens
+
+**Breakpoint 2: Tablet (768px - 1023px)** - Flux Layout
+- Table remains in table format
+- Adjusted font sizes and padding
+- Horizontal controls with smaller buttons
+- Smooth transition between desktop and mobile
+
+**Breakpoint 3: Mobile (480px - 767px)** - Stack Layout
+- Table transforms into card-based layout
+- Each row becomes a separate card with labels
+- Vertical stacked controls
+- Touch-optimized button sizing
+
+**Breakpoint 4: Small Mobile (< 480px)** - Compact Stack
+- Highly compressed layout for small screens
+- Smaller fonts and compact spacing
+- Full card transformation with minimal padding
+- Optimized for phones in portrait mode
+
 ---
 
 ## Browser Compatibility
@@ -181,8 +214,9 @@ This project demonstrates:
 6. **Event-Driven Design** - `animationend` events, `e.currentTarget` for robust handlers
 7. **Responsive Design** - Mobile-first approach with card transformation
 8. **Accessibility** - ARIA labels, semantic HTML, keyboard navigation, screen reader support
-9. **Clean Code** - No unused functions, no redundant code, JSDoc throughout
-10. **UX Polish** - Save & Stay workflow, random placeholders, visual confirmations
+9. **DOM Performance** - Single innerHTML write instead of loop concatenation (prevents N reflows)
+10. **Clean Code** - No unused functions, no redundant code, JSDoc throughout
+11. **UX Polish** - Save & Stay workflow, random placeholders, visual confirmations
 
 ---
 

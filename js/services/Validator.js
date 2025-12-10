@@ -18,22 +18,41 @@ export class Validator {
 	}
 
 	/**
-	 * Marks a field as invalid (adds red styling)
+	 * Marks a field as invalid (adds red styling and error message)
 	 * @param {HTMLElement} inputElement - The input to mark
+	 * @param {string} message - The error message to display
 	 */
-	static markAsInvalid(inputElement) {
+	static markAsInvalid(inputElement, message) {
 		if (inputElement) {
 			inputElement.classList.add("input-error");
+			// Show error message
+			const errorId = inputElement.getAttribute("aria-describedby");
+			if (errorId) {
+				const errorElement = document.getElementById(errorId);
+				if (errorElement) {
+					errorElement.textContent = message;
+					errorElement.classList.add("visible");
+				}
+			}
 		}
 	}
 
 	/**
-	 * Marks a field as valid (removes red styling)
+	 * Marks a field as valid (removes red styling and error message)
 	 * @param {HTMLElement} inputElement - The input to clear
 	 */
 	static markAsValid(inputElement) {
 		if (inputElement) {
 			inputElement.classList.remove("input-error");
+			// Hide error message
+			const errorId = inputElement.getAttribute("aria-describedby");
+			if (errorId) {
+				const errorElement = document.getElementById(errorId);
+				if (errorElement) {
+					errorElement.textContent = "";
+					errorElement.classList.remove("visible");
+				}
+			}
 		}
 	}
 
@@ -41,11 +60,12 @@ export class Validator {
 	 * Validates a single field and applies visual feedback
 	 * @param {HTMLElement} inputElement - The field to validate
 	 * @param {boolean} isInvalid - Whether the field is invalid
+	 * @param {string} errorMessage - The error message to display
 	 * @returns {boolean} - Returns true if field has errors
 	 */
-	static validateField(inputElement, isInvalid) {
+	static validateField(inputElement, isInvalid, errorMessage = "This field is required") {
 		if (isInvalid) {
-			this.markAsInvalid(inputElement);
+			this.markAsInvalid(inputElement, errorMessage);
 			return true; // Has error
 		} else {
 			this.markAsValid(inputElement);
@@ -61,24 +81,54 @@ export class Validator {
 	static validateForm(fields) {
 		let hasErrors = false;
 
-		// Validate each field
-		if (this.validateField(fields.nameInput, fields.nameInput.value.trim() === "")) {
+		// Validate each field with friendly error messages
+		if (
+			this.validateField(
+				fields.nameInput,
+				fields.nameInput.value.trim() === "",
+				"Please enter your name so we know who you are!"
+			)
+		) {
 			hasErrors = true;
 		}
 
-		if (this.validateField(fields.emailInput, !this.validateEmail(fields.emailInput.value))) {
+		if (
+			this.validateField(
+				fields.emailInput,
+				!this.validateEmail(fields.emailInput.value),
+				"Please enter a valid email address (e.g., tony@stark.com)"
+			)
+		) {
 			hasErrors = true;
 		}
 
-		if (this.validateField(fields.fandomInput, fields.fandomInput.value === "")) {
+		if (
+			this.validateField(
+				fields.fandomInput,
+				fields.fandomInput.value === "",
+				"Please select a fandom category to see available sessions"
+			)
+		) {
 			hasErrors = true;
 		}
 
-		if (this.validateField(fields.timeInput, fields.timeInput.value === "")) {
+		if (
+			this.validateField(
+				fields.sessionInput,
+				fields.sessionInput.value === "",
+				"Please choose a session you'd like to attend"
+			)
+		) {
 			hasErrors = true;
 		}
 
-		if (this.validateField(fields.sessionInput, fields.sessionInput.value === "")) {
+		if (
+			this.validateField(
+				fields.timeInput,
+				fields.timeInput.value === "",
+				"Please select a time slot for your session"
+			)
+		) {
 			hasErrors = true;
 		}
 

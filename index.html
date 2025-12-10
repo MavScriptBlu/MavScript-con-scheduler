@@ -27,7 +27,9 @@
 							name="attendeeName"
 							placeholder="e.g. Tony Stark"
 							aria-required="true"
+							aria-describedby="attendeeName-error"
 							required />
+						<span class="error-message" id="attendeeName-error" role="alert"></span>
 					</div>
 
 					<div class="input-group">
@@ -38,12 +40,14 @@
 							name="email"
 							placeholder="mav@example.com"
 							aria-required="true"
+							aria-describedby="email-error"
 							required />
+						<span class="error-message" id="email-error" role="alert"></span>
 					</div>
 
 					<div class="input-group">
 						<label for="fandom">Choose Your Fandom:</label>
-						<select id="fandom" name="fandom" aria-required="true" required>
+						<select id="fandom" name="fandom" aria-required="true" aria-describedby="fandom-error" required>
 							<option value="">-- Select Category --</option>
 							<option value="Sci-Fi">Sci-Fi</option>
 							<option value="Anime">Anime</option>
@@ -51,11 +55,12 @@
 							<option value="Superheroes">Superheroes</option>
 							<option value="Fantasy">Fantasy</option>
 						</select>
+						<span class="error-message" id="fandom-error" role="alert"></span>
 					</div>
 
 					<div class="input-group">
 						<label for="sessionTitle">Session Title:</label>
-						<select id="sessionTitle" name="sessionTitle" aria-required="true" required>
+						<select id="sessionTitle" name="sessionTitle" aria-required="true" aria-describedby="sessionTitle-error" required>
 							<option value="">-- Select Fandom first --</option>
 							<option value="Intro to Multiverse Storytelling">
 								Intro to Multiverse Storytelling
@@ -73,11 +78,12 @@
 								Worldbuilding for Epic Fantasy
 							</option>
 						</select>
+						<span class="error-message" id="sessionTitle-error" role="alert"></span>
 					</div>
 
 					<div class="input-group">
 						<label for="timeSlot">Time Slot:</label>
-						<select id="timeSlot" name="timeSlot" aria-required="true" required>
+						<select id="timeSlot" name="timeSlot" aria-required="true" aria-describedby="timeSlot-error" required>
 							<option value="">-- Select Time --</option>
 							<option value="9 AM">9:00 AM</option>
 							<option value="11 AM">11:00 AM</option>
@@ -85,6 +91,7 @@
 							<option value="3 PM">3:00 PM</option>
 							<option value="5 PM">5:00 PM</option>
 						</select>
+						<span class="error-message" id="timeSlot-error" role="alert"></span>
 					</div>
 
 					<div class="input-group">

@@ -62,6 +62,8 @@ export class ScheduleController {
 			timeCounts[session.time] = (timeCounts[session.time] || 0) + 1;
 		});
 
+		// Build all HTML rows first, then assign once (prevents N reflows)
+		let allRows = "";
 		this.schedule.forEach((session, index) => {
 			const isConflict = timeCounts[session.time] > 1;
 			const badgeClass = this.getFandomBadgeClass(session.fandom);
@@ -90,8 +92,11 @@ export class ScheduleController {
                     </td>
                 </tr>
             `;
-			this.tableBody.innerHTML += row;
+			allRows += row;
 		});
+
+		// Single DOM write instead of N writes (better performance)
+		this.tableBody.innerHTML = allRows;
 
 		this.setupDeleteButtons();
 	}
